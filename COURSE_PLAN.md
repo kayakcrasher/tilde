@@ -26,7 +26,7 @@ Course content lives in `src/lib/tilde/packs/<lang>/course.ts`.
 
 ## Levels
 
-### Beginner — done (all three languages)
+### Beginner — done (Spanish, German, Irish, Esperanto)
 
 1. First words: hello, goodbye, please, thank you, how are you
 2. About me: name, where you're from, family
@@ -41,7 +41,7 @@ Course content lives in `src/lib/tilde/packs/<lang>/course.ts`.
 8. Describing things: big/small, colours, nice/old/new (agreement explained simply)
 9. Weather & seasons
 10. Shopping & money: numbers 11–100, prices, sizes
-11. Plans: “I'm going to…” (Spanish *voy a*, German *ich werde*, Irish future)
+11. Plans: “I'm going to…” (Spanish *voy a*, German *ich werde*, Irish future, Esperanto *-os*)
 12. What happened yesterday: a first look at the past tense
 
 ### Intermediate — later

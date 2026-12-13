@@ -57,10 +57,33 @@ export function fold(value: string): string {
     .replace(/\p{M}/gu, "");
 }
 
-export function gradeTyped(input: string, answer: string): { ok: boolean; accent: boolean } {
+/** Typed text as the language expects it (Esperanto: cx → ĉ, ux → ŭ …). */
+export function typedInput(input: string): string {
+  return pack().typing?.(input) ?? input;
+}
+
+/**
+ * Grade an answer, forgiving a missing accent / umlaut / fada — unless what was
+ * given is itself another real form (`rivals`): hablo is not habló, musst is
+ * not müsst, so those count as wrong.
+ */
+export function gradeTyped(
+  input: string,
+  answer: string,
+  rivals: readonly string[] = [],
+): { ok: boolean; accent: boolean } {
+  input = typedInput(input);
   if (!fold(input) || fold(input) !== fold(answer)) return { ok: false, accent: false };
   const exact = (v: string) => cleanQuotes(v).trim().toLowerCase().replace(/\s+/g, " ");
-  return { ok: true, accent: exact(input) === exact(answer) };
+  const given = exact(input);
+  if (given === exact(answer)) return { ok: true, accent: true };
+  if (rivals.some((form) => exact(form) === given)) return { ok: false, accent: false };
+  return { ok: true, accent: false };
+}
+
+/** Every form of a verb across all tenses (used as rivals when grading). */
+export function formsOf(verb: string): string[] {
+  return Object.values(pack().forms[verb] ?? {}).flatMap((row) => [...(row ?? [])]);
 }
 
 export function difficultyFor(item: Item): Difficulty {

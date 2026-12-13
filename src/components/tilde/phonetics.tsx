@@ -5,6 +5,7 @@ import { persist } from "zustand/middleware";
 import { DIALECTS, getDialect, setDialect, type Dialect } from "@/lib/tilde/abair";
 import { CHAPTERS, VOWELS, type Block, type Chapter, type Example, type QuizQ } from "@/lib/tilde/phonetics-course";
 import { pronounce } from "@/lib/tilde/pron";
+import { pronounceEsperanto } from "@/lib/tilde/packs/eo/pron";
 import { hasVoice, speakIn } from "@/lib/tilde/speech";
 import { buzz } from "./shared";
 
@@ -19,7 +20,7 @@ export const usePhonetics = create<{ best: Record<string, number>; setBest: (id:
   ),
 );
 
-const LANG_NAME = { en: "English", es: "Spanish", de: "German", ga: "Irish" } as const;
+const LANG_NAME = { en: "English", es: "Spanish", de: "German", ga: "Irish", eo: "Esperanto" } as const;
 
 /** Deterministic shuffle so options don't move between renders. */
 function shuffled<T>(list: T[], seed: string): T[] {
@@ -111,7 +112,7 @@ function ChapterView({ chapter, onBack }: { chapter: Chapter; onBack: () => void
 
 function Say({ ex }: { ex: Example }) {
   const voice = hasVoice(ex.lang);
-  const pron = ex.ipa ? undefined : ex.lang === "ga" ? pronounce(ex.word) : undefined;
+  const pron = ex.ipa ? undefined : ex.lang === "ga" ? pronounce(ex.word) : ex.lang === "eo" ? pronounceEsperanto(ex.word) : undefined;
   const ipa = ex.ipa ?? pron?.ipa;
   return (
     <button

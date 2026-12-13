@@ -15,10 +15,13 @@ createRoot(document.getElementById("root")!).render(
 );
 
 if (Capacitor.isNativePlatform()) {
-  // Android back: return to Play from any other section, then close the app.
+  // Android back: first let an open screen close itself (a lesson in progress),
+  // then return to Lessons (the home screen) from any other section, then close the app.
   void App.addListener("backButton", () => {
+    const handled = !window.dispatchEvent(new Event("tilde-back", { cancelable: true }));
+    if (handled) return;
     const { view, setView } = usePlay.getState();
-    if (view !== "play") setView("play");
+    if (view !== "lessons") setView("lessons");
     else void App.exitApp();
   });
 } else if ("serviceWorker" in navigator && import.meta.env.PROD) {

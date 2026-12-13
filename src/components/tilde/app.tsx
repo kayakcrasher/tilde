@@ -32,13 +32,14 @@ import {
   choicesFor,
   countFor,
   difficultyFor,
+  formsOf,
   gradeTyped,
   itemById,
   levelSpan,
   parts,
   sentence,
 } from "@/lib/tilde/engine";
-import { PACKS, pack, useLang, type LangCode } from "@/lib/tilde/lang";
+import { PACKS, hasSpeakTab, pack, useLang, type LangCode } from "@/lib/tilde/lang";
 import { switchLanguage, usePlay, type View } from "@/lib/tilde/store";
 import { DIFFICULTIES, type Difficulty, type Item, type Pack, type Tense } from "@/lib/tilde/types";
 import { BadgeGrid, BadgeToast, useBadgeWatcher } from "./badges";
@@ -285,7 +286,7 @@ export function Tilde() {
             <Stories key={lang} />
           ) : view === "learn" ? (
             <Learn key={lang} />
-          ) : view === "speak" && current.speechLang ? (
+          ) : view === "speak" && hasSpeakTab(current) ? (
             <Speak key={lang} />
           ) : view === "stats" || !item ? (
             <Progress stats={stats} span={span} onPractice={draw} onReset={reset} />
@@ -382,7 +383,7 @@ function tabsFor(p: Pack): Tab[] {
     { view: "build", label: "Build", icon: Puzzle },
     { view: "words", label: "Words", icon: Brain },
     { view: "stories", label: "Stories", icon: Library },
-    ...(p.speechLang ? [{ view: "speak" as View, label: "Speak", icon: Mic }] : []),
+    ...(hasSpeakTab(p) ? [{ view: "speak" as View, label: "Speak", icon: Mic }] : []),
     { view: "phonetics", label: "Phonetics", icon: AudioLines },
     { view: "stats", label: "Stats", icon: BarChart3 },
   ];
@@ -424,7 +425,7 @@ function Play({
 
   function finish(raw: string, via: "type" | "choice") {
     if (result) return;
-    const graded = gradeTyped(raw, answer);
+    const graded = gradeTyped(raw, answer, via === "choice" ? choices : formsOf(item.verb));
     const accent = via === "type" && graded.accent;
     const points = onResolve(item, graded.ok, via, accent);
     usePlay.getState().markSeen(wordsIn(sentence(item, answer)));

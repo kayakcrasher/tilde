@@ -5,6 +5,8 @@ import { ITEMS } from "./items";
 import { STORIES } from "./stories";
 import { VOCAB } from "./vocab";
 import { IRREGULAR_VERBS, SPLIT_STEMS } from "./meta";
+import { fromAbair } from "../../phonetic";
+import { PRON } from "./pron";
 
 const TENSES = ["láithreach", "caite", "gnáthchaite", "fáistineach", "coinníollach"] as const;
 
@@ -138,6 +140,10 @@ export const irish: Pack = {
   },
 
   speechLang: undefined,
+  pronounce: (word) => {
+    const phones = PRON[word.toLowerCase().replace(/’/g, "'").replace(/^[^\p{L}']+|[^\p{L}']+$/gu, "")];
+    return phones ? fromAbair(phones) : undefined;
+  },
   openers: /^$/,
   isIrregular: (verb) => IRREGULAR_VERBS.has(verb),
   split: (verb, _tense, form) => {

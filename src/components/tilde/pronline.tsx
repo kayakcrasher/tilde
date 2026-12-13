@@ -39,12 +39,12 @@ const NEXT: Record<Mode, Mode> = { say: "ipa", ipa: "off", off: "say" };
 const LABEL: Record<Mode, string> = { say: "Say it", ipa: "IPA", off: "Show pronunciation" };
 
 /**
- * Pronunciation under Irish text: each word's easy respelling (or IPA)
+ * Pronunciation under Irish or Esperanto text: each word's easy respelling (or IPA)
  * aligned under it. Tap the label to switch Say it → IPA → off.
  */
 export function PronLine({ text, className = "" }: { text: string; className?: string }) {
   const mode = usePronMode();
-  if (pack().code !== "ga") return null;
+  if (!pack().pronounce) return null;
   const words = pronounceText(text);
   if (!words.some((w) => w.p)) return null;
   return (

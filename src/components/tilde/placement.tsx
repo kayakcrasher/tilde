@@ -113,7 +113,7 @@ export function PlacementTest() {
   const answer = answerOf(item);
 
   function pick(choice: string) {
-    const ok = gradeTyped(choice, answer).ok;
+    const ok = gradeTyped(choice, answer, choicesFor(item)).ok;
     buzz(8);
     const next = [...correct, ok];
     setCorrect(next);

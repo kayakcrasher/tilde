@@ -1,6 +1,6 @@
 // The lesson course: each language's hand-written beginner units (packs/*/course.ts)
 // turned into lessons that teach each phrase first, then practise it.
-import { fold, rowOf } from "./engine";
+import { fold, rowOf, typedInput } from "./engine";
 import { pack } from "./lang";
 import type { CourseLesson, CourseUnit, Item, Phrase } from "./types";
 
@@ -16,6 +16,7 @@ export function wordsOf(text: string): string[] {
 
 /** Compare word by word; `ok` ignores case/accents, `exact` needs every mark. */
 export function gradeWords(given: string[], target: string[]): { ok: boolean; exact: boolean } {
+  given = given.map(typedInput);
   if (given.length !== target.length) return { ok: false, exact: false };
   const ok = given.every((w, i) => fold(w) === fold(target[i]));
   const exact = ok && given.every((w, i) => w.toLowerCase().replace(/’/g, "'") === target[i].toLowerCase().replace(/’/g, "'"));
@@ -33,20 +34,18 @@ export function shuffle<T>(list: T[]): T[] {
 
 /** Two or three wrong tiles: other forms of the verb, plus a stray word. */
 export function distractorsFor(item: Item, words: string[]): string[] {
-  const taken = new Set(words.map((w) => w.toLowerCase()));
+  const taken = new Set(words.map(fold));
   const out: string[] = [];
+  const fresh = (w: string) => !taken.has(fold(w)) && !out.some((o) => fold(o) === fold(w));
   for (const form of rowOf(item.verb, item.tense) ?? []) {
     if (out.length >= 2) break;
-    if (!taken.has(form.toLowerCase()) && !out.includes(form)) out.push(form);
+    if (fresh(form)) out.push(form);
   }
   const others = pack().items;
   for (let tries = 0; tries < 20 && out.length < 3; tries += 1) {
     const other = others[Math.floor(Math.random() * others.length)];
-    const ws = wordsOf(other.before + " " + other.after).filter((w) => w.length > 2 && !taken.has(w.toLowerCase()));
-    if (ws.length) {
-      const w = ws[Math.floor(Math.random() * ws.length)];
-      if (!out.includes(w)) out.push(w);
-    }
+    const ws = wordsOf(other.before + " " + other.after).filter((w) => w.length > 2 && fresh(w));
+    if (ws.length) out.push(ws[Math.floor(Math.random() * ws.length)]);
   }
   return out;
 }
@@ -126,11 +125,13 @@ function pickT(p: Phrase, pool: Phrase[]): Exercise {
 }
 
 function tileBank(target: string[], from: string[]): string[] {
-  const taken = new Set(target.map((w) => w.toLowerCase()));
+  // Compare folded (no case, accents or apostrophes): tiles are graded that way,
+  // so a spare "el" beside "Él" or "máthair" beside "m'athair" would pass as right.
+  const taken = new Set(target.map(fold));
   const extra: string[] = [];
   for (const w of shuffle(from)) {
     if (extra.length >= Math.max(2, Math.min(4, target.length))) break;
-    if (!taken.has(w.toLowerCase()) && !extra.some((x) => x.toLowerCase() === w.toLowerCase())) extra.push(w);
+    if (!taken.has(fold(w)) && !extra.some((x) => fold(x) === fold(w))) extra.push(w);
   }
   return shuffle([...target, ...extra]);
 }

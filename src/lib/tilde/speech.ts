@@ -5,7 +5,7 @@ import { Capacitor } from "@capacitor/core";
 import { speakIrish } from "./abair";
 import { pack } from "./lang";
 
-const LANGS: Record<string, string> = { es: "es-ES", de: "de-DE", en: "en-GB" };
+const LANGS: Record<string, string> = { es: "es-ES", de: "de-DE", eo: "eo", en: "en-GB" };
 let override: string | undefined;
 const lang = () => override ?? pack().speechLang ?? "es-ES";
 
@@ -46,9 +46,39 @@ export function canSpeak(): boolean {
   return native() || (typeof window !== "undefined" && "speechSynthesis" in window);
 }
 
+/**
+ * Languages many devices have no voice for (Esperanto). They're only read
+ * aloud once a real voice turns up — never in an English voice by mistake.
+ */
+const RARE: Record<string, string> = { eo: "eo" };
+const rareVoice: Record<string, boolean> = {};
+
+function probeRareVoices() {
+  if (typeof window === "undefined") return;
+  if (native()) {
+    void import("@capacitor-community/text-to-speech").then(async ({ TextToSpeech }) => {
+      for (const [code, tag] of Object.entries(RARE)) {
+        rareVoice[code] = await TextToSpeech.isLanguageSupported({ lang: tag })
+          .then((r) => r.supported)
+          .catch(() => false);
+      }
+    });
+    return;
+  }
+  if (!("speechSynthesis" in window)) return;
+  const check = () => {
+    const voices = window.speechSynthesis.getVoices();
+    for (const [code, tag] of Object.entries(RARE)) rareVoice[code] = voices.some((v) => v.lang.toLowerCase().startsWith(tag));
+  };
+  check();
+  window.speechSynthesis.addEventListener?.("voiceschanged", check);
+}
+probeRareVoices();
+
 /** Can the active language be read aloud? (Irish uses ABAIR, so it needs a connection.) */
 export function hasVoice(code: string = pack().code): boolean {
   if (code === "ga") return true; // bundled recordings, or ABAIR when online
+  if (code in RARE) return canSpeak() && rareVoice[code] === true;
   return canSpeak() && Boolean(LANGS[code] ?? pack().speechLang);
 }
 

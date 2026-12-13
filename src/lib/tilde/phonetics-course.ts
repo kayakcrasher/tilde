@@ -1,6 +1,6 @@
 // "The sounds of speech" — an IPA crash course that works across languages.
 
-export type Lang = "en" | "es" | "de" | "ga";
+export type Lang = "en" | "es" | "de" | "ga" | "eo";
 
 export type Example = { lang: Lang; word: string; ipa?: string; en?: string; note?: string };
 
@@ -324,6 +324,55 @@ export const CHAPTERS: Chapter[] = [
       { q: "How is fh said (as in fhocal)?", options: ["It's silent", "Like f", "Like v", "Like h"], answer: 0 },
       { q: "In gcat (their cat), which sound do you say?", options: ["g", "c", "both g and c", "neither"], answer: 0 },
       { q: "Lenition is written by…", options: ["Adding h after the first letter", "Adding a letter before the word", "Doubling the first letter", "Adding a fada"], answer: 0 },
+    ],
+  },
+  {
+    id: "esperanto",
+    title: "Sounds of Esperanto",
+    lang: "eo",
+    blurb: "One letter, one sound — and the stress never moves.",
+    blocks: [
+      {
+        type: "text",
+        body: "Esperanto was designed to be read aloud by anyone. Every letter has exactly one sound, there are no silent letters, and the stress always falls on the second-to-last vowel. Its five vowels are pure, as in Spanish: /a e i o u/.",
+      },
+      {
+        type: "examples",
+        title: "The letters with hats",
+        rows: [
+          { lang: "eo", word: "ĉu", en: "(question word) — ĉ = “ch”" },
+          { lang: "eo", word: "ĝardeno", en: "garden — ĝ = “j” in jam" },
+          { lang: "eo", word: "ŝipo", en: "ship — ŝ = “sh”" },
+          { lang: "eo", word: "ĵaŭdo", en: "Thursday — ĵ = the “s” in measure" },
+          { lang: "eo", word: "ĥoro", en: "choir — ĥ = x, the throaty “loch” sound" },
+          { lang: "eo", word: "hodiaŭ", en: "today — ŭ = w, it glides off the vowel" },
+        ],
+      },
+      {
+        type: "examples",
+        title: "Letters that fool English speakers",
+        rows: [
+          { lang: "eo", word: "centro", en: "centre — c is always “ts”" },
+          { lang: "eo", word: "jes", en: "yes — j is “y”" },
+          { lang: "eo", word: "gimnastiko", en: "gymnastics — g is always hard" },
+          { lang: "eo", word: "rapida", en: "fast — r is tapped or rolled" },
+        ],
+      },
+      {
+        type: "examples",
+        title: "Stress: second-to-last vowel",
+        rows: [
+          { lang: "eo", word: "familio", en: "family — fa-mi-LI-o" },
+          { lang: "eo", word: "Esperanto", en: "es-pe-RAN-to" },
+          { lang: "eo", word: "kafejo", en: "café — ka-FE-jo" },
+        ],
+      },
+    ],
+    quiz: [
+      { q: "How is Esperanto c said?", options: ["ts, as in cats", "k", "s", "ch"], answer: 0 },
+      { q: "Where does the stress fall in Esperanto?", options: ["Second-to-last vowel", "First syllable", "Last syllable", "It changes"], answer: 0 },
+      { q: "Esperanto j sounds like…", options: ["English y", "English j", "French j", "h"], answer: 0 },
+      { q: "Which letter is the IPA ʃ?", options: ["ŝ", "ĉ", "ĝ", "ĵ"], answer: 0 },
     ],
   },
   {

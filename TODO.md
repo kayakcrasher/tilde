@@ -32,9 +32,15 @@ Tick them off as they're done.
 - [ ] Bundle Munster and Ulster recordings too (currently streamed online;
       offline falls back to Connacht).
 
+## Esperanto
+
+- [ ] **Fluent-speaker review** of the sentences, lessons and stories.
+- [ ] More Play sentences (229 now, against 500+ for the other languages).
+- [ ] A bundled Esperanto voice: most devices have none, so audio is usually off.
+
 ## Housekeeping
 
 - [ ] Code-split the web bundle (it's over 500 kB because every language loads
       at once).
 - [ ] Update the older browser tests (`e2e`, `mode`, …): written before multiple choice was the default and before the app opened on Lessons
-- [ ] Add the lessons browser test to the repo (plays a full lesson, a practice round and both test-out cases in all three languages)
+- [ ] Add the lessons browser test to the repo (plays a full lesson, a practice round and both test-out cases in every language)

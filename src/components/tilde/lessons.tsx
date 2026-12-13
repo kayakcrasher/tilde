@@ -29,6 +29,16 @@ export function Lessons() {
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [session]);
+  // Android back button leaves the lesson rather than the app.
+  useEffect(() => {
+    if (!session) return;
+    const back = (event: Event) => {
+      event.preventDefault();
+      setSession(null);
+    };
+    window.addEventListener("tilde-back", back);
+    return () => window.removeEventListener("tilde-back", back);
+  }, [session]);
   if (session) return <Runner key={JSON.stringify(session)} session={session} onExit={() => setSession(null)} />;
   return <Path onStart={setSession} />;
 }

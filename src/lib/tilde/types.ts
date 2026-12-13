@@ -97,8 +97,10 @@ export type Phrase = {
 export type CourseLesson = { id: string; title: string; tip?: string; phrases: Phrase[] };
 export type CourseUnit = { id: string; title: string; about: string; lessons: CourseLesson[] };
 
+import type { Phonetic } from "./phonetic";
+
 export type Pack = {
-  code: "es" | "de" | "ga";
+  code: "es" | "de" | "ga" | "eo";
   /** English name of the language. */
   name: string;
   /** Name in the language itself. */
@@ -123,6 +125,12 @@ export type Pack = {
   notice?: { title: string; body: string };
   /** BCP-47 language for speech; undefined = no speech features. */
   speechLang?: string;
+  /** false = read aloud only, no Speak tab (no speech recognition for this language). */
+  speakTab?: boolean;
+  /** Pronunciation (easy respelling + IPA) for one word, shown under the language's text. */
+  pronounce?: (word: string) => Phonetic | undefined;
+  /** Rewrite typed input before grading (e.g. Esperanto's x-system: cx → ĉ). */
+  typing?: (input: string) => string;
   /** Letters that, at the end of `before`, mean the gap starts a sentence (e.g. ¿ ¡). */
   openers: RegExp;
   isIrregular: (verb: string, tense: Tense, person: number) => boolean;

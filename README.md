@@ -1,8 +1,10 @@
 # Tilde
 
-Spanish cloze practice focused on conjugation.
+Language practice in Spanish, German, Irish and Esperanto: beginner lessons, then cloze drills focused on conjugation.
 
-A sentence is missing one verb form. Type it for more points, or open choices for fewer. Easy is the present, medium is the past, and hard is the future, the conditional, and the subjunctive.
+A sentence is missing one verb form. Type it for more points, or open choices for fewer. Easy is the present, medium is the past, and hard is the future, the conditional, and the subjunctive (or each language's nearest equivalent).
+
+Each language is a pack in `src/lib/tilde/packs/<code>/`. `npm run check:packs` checks every pack for broken sentences, choices or lessons (CI runs it too).
 
 ```bash
 npm install

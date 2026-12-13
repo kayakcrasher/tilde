@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, BookOpen, Check, ChevronDown, Shuffle, Sparkles, Volume2, X } from "lucide-react";
-import { gradeTyped, rowOf, verbsFor } from "@/lib/tilde/engine";
+import { formsOf, gradeTyped, rowOf, verbsFor } from "@/lib/tilde/engine";
 import { pack } from "@/lib/tilde/lang";
 import { hasVoice, speak } from "@/lib/tilde/speech";
 import type { Tense } from "@/lib/tilde/types";
@@ -214,7 +214,7 @@ function Drill({ tense }: { tense: Tense }) {
 
   function check() {
     if (!draft.trim() || result) return;
-    const graded = gradeTyped(draft, answer);
+    const graded = gradeTyped(draft, answer, formsOf(card.verb));
     setResult(graded);
     setScore((s) => ({ right: s.right + (graded.ok ? 1 : 0), total: s.total + 1 }));
     buzz(graded.ok ? 12 : [30, 60, 30]);
@@ -267,7 +267,7 @@ function Drill({ tense }: { tense: Tense }) {
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
-            lang="es"
+            lang={pack().code}
             enterKeyHint="done"
             placeholder={`${pack().persons[card.person]} …`}
             className="min-w-0 flex-1 bg-transparent py-3 font-display text-xl font-semibold text-fg placeholder:text-muted/50 focus:outline-none"

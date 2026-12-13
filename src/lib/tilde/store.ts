@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { applyAnswer, difficultyFor, emptyStats, itemById, nextItem } from "./engine";
-import { activate, pack } from "./lang";
+import { activate, hasSpeakTab, pack } from "./lang";
 import { emptyCard, review, type Card } from "./vocab";
 import type { Difficulty, Item, Stats } from "./types";
 
@@ -309,7 +309,7 @@ export function switchLanguage(code: string): void {
         ? "foundations"
         : view === "foundations" && next.code !== "ga"
           ? "play"
-          : (view === "speak" && !next.speechLang) || view === "placement"
+          : (view === "speak" && !hasSpeakTab(next)) || view === "placement"
             ? "play"
             : view,
   });
